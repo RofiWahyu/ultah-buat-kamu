@@ -46,7 +46,7 @@
     .letter p { max-width:680px; font-size:17px; line-height:1.9; color:#684656; }
     .signature { color:var(--rose)!important; font:italic 27px 'Playfair Display',serif; margin-top:28px; }
     .reasons { padding:110px clamp(20px,6vw,88px); max-width:1200px; margin:auto; }
-    .section-title { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:38px; }.section-title p{max-width:300px;color:#8b6878;line-height:1.6;margin:0;}
+    .section-title { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:38px; }.section-title p{max-width:300px;color:#8b6878;line-height:1.8;margin:0;}.memory-box{display:inline-block;background:#fff;border-radius:9px;padding:5px 9px;color:var(--rose);font-weight:700;box-shadow:0 5px 13px rgba(111,47,70,.18)}.memory-button{display:inline-block;margin:8px 0 0;background:var(--rose);color:#fff;padding:7px 12px;border-radius:8px;font-size:11px;box-shadow:0 6px 14px rgba(214,87,120,.25)}.memory-button.pressed{background:var(--ink);transform:translateY(-2px)}
     .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .card { min-height:235px; padding:25px; border-radius:18px; position:relative; overflow:hidden; border:1px solid rgba(59,33,49,.07); transition:.3s transform,.3s box-shadow; }.card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 18px 38px rgba(84,32,56,.12)}
     .card:nth-child(1){background:#ffe8e9}.card:nth-child(2){background:#fff0ce}.card:nth-child(3){background:#eee4ff}.number{font:500 12px 'DM Mono',monospace;color:#a16d80}.icon{font-size:48px;position:absolute;right:19px;top:18px}.card h3{font:600 27px 'Playfair Display',serif;margin:80px 0 10px}.card p{font-size:14px;line-height:1.65;margin:0;color:#765465}
@@ -83,7 +83,7 @@
       <p>Makasih ya, udah jadi kamu. Yang kadang receh, kadang bikin gemes, tapi selalu punya cara bikin hari terasa lebih enak dijalanin.</p>
       <p>Di umur yang baru ini, semoga kamu lebih sering ketawa, nggak kebanyakan mikir, dan satu-satu hal yang kamu pengin bisa kejadian. Aku bangga sama kamu, serius.</p><p class="signature">Dari aku, yang sayang kamu ♡</p>
     </section>
-    <section class="reasons"><div class="section-title"><h2>Tiga hal yang<br>aku suka dari kamu.</h2><p>Yang kepikiran sekarang tiga dulu. Sisanya, nanti aku ceritain langsung.</p></div>
+    <section class="reasons"><div class="section-title"><h2>Tiga hal yang<br>aku suka dari kamu.</h2><p>Yang kepikiran sekarang tiga dulu. Sisanya, <span class="memory-box" id="memoryText">kalau inget 😭😊</span><br><button class="memory-button" id="memoryButton" onclick="showMemory()">pencet</button></p></div>
       <div class="cards"><article class="card"><span class="number">01 / YOUR LIGHT</span><span class="icon">☀</span><h3>Caramu ketawa</h3><p>Entah kenapa kalau kamu ketawa, suasana ikut jadi ringan.</p></article><article class="card"><span class="number">02 / YOUR HEART</span><span class="icon">♡</span><h3>Perhatian kecilmu</h3><p>Kamu sering nggak sadar kalau hal kecil yang kamu lakuin itu berarti.</p></article><article class="card"><span class="number">03 / JUST YOU</span><span class="icon">✿</span><h3>Ya, kamu aja</h3><p>Nggak usah berubah jadi siapa-siapa. Kamu yang sekarang juga udah bikin aku seneng.</p></article></div>
     </section>
     <section class="wish"><h2>Semoga tahun ini banyak hal baik yang nyamperin kamu.</h2><p>Tiup lilinnya, terus jangan lupa bikin satu doa yang paling kamu pengin.</p><button class="primary" onclick="celebrate()">Tiup lilinnya 🎂</button></section>
@@ -106,6 +106,12 @@
     // Coba mulai otomatis saat halaman dibuka; browser bisa tetap meminta klik pengguna.
     addEventListener('load', startMusic);
     document.addEventListener('click', function firstClick(){ if(music.paused) startMusic(); document.removeEventListener('click', firstClick); }, {once:true});
+    function showMemory(){
+      const text=document.getElementById('memoryText'), button=document.getElementById('memoryButton');
+      text.textContent='ih kok lupa ya 😭😊';
+      button.textContent='hehe, pencet lagi';
+      button.classList.add('pressed');
+    }
     function openNote(){document.getElementById('modal').classList.add('open');burst()} function closeNote(){document.getElementById('modal').classList.remove('open')} function celebrate(){burst();setTimeout(openNote,450)}
   </script>
 </body></html>
