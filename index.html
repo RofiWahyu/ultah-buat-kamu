@@ -70,7 +70,7 @@
         <div>
           <div class="eyebrow">Hari spesialmu akhirnya tiba</div>
           <h1>Happy<br><em>Birthday,</em><br>Sayang.</h1>
-          <p class="lead">Hari ini dunia lagi ngerayain salah satu orang paling berharga. Semoga semua hal baik selalu nemuin jalan pulang ke kamu, ya.</p>
+          <p class="lead">Hari ini giliran kamu dirayain. Semoga yang bikin kamu senyum datangnya banyak-banyak, ya.</p>
           <div class="actions"><button class="primary" onclick="openNote()">Buka kejutan kecil ✨</button><button class="secondary" onclick="document.querySelector('.letter').scrollIntoView()">Baca suratnya ↓</button></div>
         </div>
         <div class="portrait-wrap"><span class="spark s1">✦</span><span class="spark s2">✽</span><span class="spark s3">✦</span><div class="portrait"></div><div class="stamp">HBD<br>MY<br>FAVORITE</div></div>
@@ -80,15 +80,15 @@
     <section class="letter">
       <div class="eyebrow">Dear kamu,</div>
       <h2>Terima kasih sudah hadir.</h2>
-      <p>Terima kasih karena jadi kamu—dengan segala cara kecilmu bikin hari-hari terasa lebih hangat. Semoga di umur yang baru ini, kamu makin dekat sama semua mimpi yang kamu simpan, makin sering ketawa sampai lupa waktu, dan selalu dikelilingi orang-orang yang sayang sama kamu.</p>
-      <p>Aku bangga banget sama kamu. Hari ini, dan setiap hari setelahnya.</p><p class="signature">With all my love, ♡</p>
+      <p>Makasih ya, udah jadi kamu. Yang kadang receh, kadang bikin gemes, tapi selalu punya cara bikin hari terasa lebih enak dijalanin.</p>
+      <p>Di umur yang baru ini, semoga kamu lebih sering ketawa, nggak kebanyakan mikir, dan satu-satu hal yang kamu pengin bisa kejadian. Aku bangga sama kamu, serius.</p><p class="signature">Dari aku, yang sayang kamu ♡</p>
     </section>
-    <section class="reasons"><div class="section-title"><h2>Tiga hal yang<br>aku rayakan dari kamu.</h2><p>…dan sebenarnya masih ada banyak banget lagi yang nggak muat di satu halaman.</p></div>
-      <div class="cards"><article class="card"><span class="number">01 / YOUR LIGHT</span><span class="icon">☀</span><h3>Caramu bersinar</h3><p>Kamu punya cara sendiri buat bikin suasana jadi lebih baik.</p></article><article class="card"><span class="number">02 / YOUR HEART</span><span class="icon">♡</span><h3>Hatimu yang hangat</h3><p>Hal-hal kecil yang kamu lakukan selalu punya arti besar.</p></article><article class="card"><span class="number">03 / JUST YOU</span><span class="icon">✿</span><h3>Menjadi kamu</h3><p>Nggak perlu jadi siapa-siapa. Kamu udah lebih dari cukup.</p></article></div>
+    <section class="reasons"><div class="section-title"><h2>Tiga hal yang<br>aku suka dari kamu.</h2><p>Yang kepikiran sekarang tiga dulu. Sisanya, nanti aku ceritain langsung.</p></div>
+      <div class="cards"><article class="card"><span class="number">01 / YOUR LIGHT</span><span class="icon">☀</span><h3>Caramu ketawa</h3><p>Entah kenapa kalau kamu ketawa, suasana ikut jadi ringan.</p></article><article class="card"><span class="number">02 / YOUR HEART</span><span class="icon">♡</span><h3>Perhatian kecilmu</h3><p>Kamu sering nggak sadar kalau hal kecil yang kamu lakuin itu berarti.</p></article><article class="card"><span class="number">03 / JUST YOU</span><span class="icon">✿</span><h3>Ya, kamu aja</h3><p>Nggak usah berubah jadi siapa-siapa. Kamu yang sekarang juga udah bikin aku seneng.</p></article></div>
     </section>
-    <section class="wish"><h2>Semoga tahun ini seindah senyum kamu.</h2><p>Make a wish, blow the candles, then let the magic begin.</p><button class="primary" onclick="celebrate()">Tiup lilinnya 🎂</button></section>
+    <section class="wish"><h2>Semoga tahun ini banyak hal baik yang nyamperin kamu.</h2><p>Tiup lilinnya, terus jangan lupa bikin satu doa yang paling kamu pengin.</p><button class="primary" onclick="celebrate()">Tiup lilinnya 🎂</button></section>
   </main><footer>DIBUAT DENGAN SAYANG • UNTUK HARI YANG SANGAT SPESIAL</footer>
-  <div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="note"><div class="surprise-icons"><span>💗</span><span>🍦</span><span>🌷</span></div><div class="big">🎂</div><h3>Surprise buat kamu!</h3><p>Semoga hari kamu selalu semanis es krim, sehangat hati, dan seindah bunga. Kamu pantas dapet semua hal baik dan cinta yang paling tulus.</p><p class="music-hint">Klik tombol musik di pojok kalau lagunya belum mulai ya ♫</p><button class="close" onclick="closeNote()">Aamiin, makasih ♡</button></div></div>
+  <div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="note"><div class="surprise-icons"><span>💗</span><span>🍦</span><span>🌷</span></div><div class="big">🎂</div><h3>Surprise buat kamu!</h3><p>Hari ini makan yang enak, ketawa yang banyak, dan jangan lupa seneng-seneng. Semoga yang kamu tunggu-tunggu segera datang.</p><p class="music-hint">Klik tombol musik di pojok kalau lagunya belum mulai ya ♫</p><button class="close" onclick="closeNote()">Aamiin, makasih ♡</button></div></div>
   <script>
     const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let pieces=[];
     function resize(){canvas.width=innerWidth;canvas.height=innerHeight} addEventListener('resize',resize);resize();
