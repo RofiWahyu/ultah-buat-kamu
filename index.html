@@ -52,7 +52,7 @@
     .card:nth-child(1){background:#ffe8e9}.card:nth-child(2){background:#fff0ce}.card:nth-child(3){background:#eee4ff}.number{font:500 12px 'DM Mono',monospace;color:#a16d80}.icon{font-size:48px;position:absolute;right:19px;top:18px}.card h3{font:600 27px 'Playfair Display',serif;margin:80px 0 10px}.card p{font-size:14px;line-height:1.65;margin:0;color:#765465}
     .wish { margin:0 clamp(20px,6vw,88px) 80px; padding:clamp(48px,7vw,94px) 20px; text-align:center; background:var(--ink); color:#fff; border-radius:24px; position:relative; overflow:hidden; }.wish::before{content:'✦  ✦  ✦  ✦  ✦';position:absolute;top:18px;left:0;width:100%;letter-spacing:26px;color:#f4b85d;opacity:.85}.wish h2{font:italic 600 clamp(39px,6vw,76px)/1.05 'Playfair Display',serif;letter-spacing:-.05em;margin:24px auto;max-width:760px}.wish p{color:#ead6de;max-width:470px;margin:0 auto 27px;line-height:1.75}.wish .primary{background:var(--gold);color:var(--ink)}
     footer { padding:0 20px 34px; text-align:center; color:#a17e8b; font:11px 'DM Mono',monospace; letter-spacing:.08em; }
-    .modal { display:none; position:fixed; z-index:100; inset:0; background:rgba(47,21,35,.65); place-items:center; padding:20px; }.modal.open{display:grid}.note{background:#fffaf5;width:min(540px,100%);border-radius:22px;padding:45px 37px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.23);animation:pop .35s ease}.note .big{font-size:58px}.note h3{font:600 38px 'Playfair Display',serif;margin:8px 0 14px}.note p{line-height:1.8;color:#704d5c}.close{margin-top:17px;background:var(--rose);color:#fff;border-radius:9px;padding:12px 18px}
+    .modal { display:none; position:fixed; z-index:100; inset:0; background:rgba(47,21,35,.65); place-items:center; padding:20px; }.modal.open{display:grid}.note{background:#fffaf5;width:min(540px,100%);border-radius:22px;padding:38px 30px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.23);animation:pop .35s ease}.note .big{font-size:58px;letter-spacing:10px;animation:float 3s ease-in-out infinite}.note h3{font:600 38px 'Playfair Display',serif;margin:8px 0 14px}.note p{line-height:1.8;color:#704d5c}.close{margin-top:17px;background:var(--rose);color:#fff;border-radius:9px;padding:12px 18px}.surprise-icons{display:flex;justify-content:center;gap:24px;font-size:42px;margin:0 0 10px}.surprise-icons span{display:inline-block;animation:pop .5s both}.surprise-icons span:nth-child(2){animation-delay:.12s}.surprise-icons span:nth-child(3){animation-delay:.24s}.music-hint{font-size:12px!important;color:#a16d80!important;margin:12px auto 0!important}
     @keyframes beat{50%{transform:scale(1.18)}} @keyframes float{50%{transform:translateY(-12px) rotate(10deg)}}@keyframes bob{50%{transform:translateY(7px)}}@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
     @media(max-width:760px){.hero-grid{grid-template-columns:1fr;padding-top:42px}.portrait-wrap{grid-row:1;width:min(90%,360px)}.portrait{height:390px}.stamp{left:-10px;bottom:-25px;width:90px;height:90px;font-size:10px}.cards{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:-10px;margin-bottom:25px}.letter{margin:10px 20px}.reasons{padding:75px 20px}.wish{margin:0 20px 54px}.portrait::after{font-size:25px}}
   </style>
@@ -88,7 +88,7 @@
     </section>
     <section class="wish"><h2>Semoga tahun ini seindah senyum kamu.</h2><p>Make a wish, blow the candles, then let the magic begin.</p><button class="primary" onclick="celebrate()">Tiup lilinnya 🎂</button></section>
   </main><footer>DIBUAT DENGAN SAYANG • UNTUK HARI YANG SANGAT SPESIAL</footer>
-  <div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="note"><div class="big">🎂</div><h3>Make a wish!</h3><p>Semoga semua doa baik yang kamu bisikin hari ini pelan-pelan jadi nyata. Kamu pantas dapet yang paling indah.</p><button class="close" onclick="closeNote()">Aamiin, makasih ♡</button></div></div>
+  <div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="note"><div class="surprise-icons"><span>💗</span><span>🍦</span><span>🌷</span></div><div class="big">🎂</div><h3>Surprise buat kamu!</h3><p>Semoga hari kamu selalu semanis es krim, sehangat hati, dan seindah bunga. Kamu pantas dapet semua hal baik dan cinta yang paling tulus.</p><p class="music-hint">Klik tombol musik di pojok kalau lagunya belum mulai ya ♫</p><button class="close" onclick="closeNote()">Aamiin, makasih ♡</button></div></div>
   <script>
     const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let pieces=[];
     function resize(){canvas.width=innerWidth;canvas.height=innerHeight} addEventListener('resize',resize);resize();
@@ -96,10 +96,16 @@
     let running=false;function animate(){if(running)return;running=true;const tick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.19;p.r+=.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.58);ctx.restore()});pieces=pieces.filter(p=>p.y<canvas.height+20);if(pieces.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,canvas.width,canvas.height)}};tick()}
     const music = document.getElementById('romanticMusic');
     const musicToggle = document.getElementById('musicToggle');
+    function startMusic(){
+      music.play().then(()=>{musicToggle.textContent='❚❚ Jeda lagu'; musicToggle.classList.add('playing')}).catch(()=>{musicToggle.textContent='♫ Putar lagu'})
+    }
     function toggleMusic(){
-      if(music.paused){ music.play().then(()=>{musicToggle.textContent='❚❚ Jeda lagu'; musicToggle.classList.add('playing')}).catch(()=>{musicToggle.textContent='♫ Coba lagi'}) }
+      if(music.paused) startMusic();
       else { music.pause(); musicToggle.textContent='♫ Putar lagu'; musicToggle.classList.remove('playing') }
     }
+    // Coba mulai otomatis saat halaman dibuka; browser bisa tetap meminta klik pengguna.
+    addEventListener('load', startMusic);
+    document.addEventListener('click', function firstClick(){ if(music.paused) startMusic(); document.removeEventListener('click', firstClick); }, {once:true});
     function openNote(){document.getElementById('modal').classList.add('open');burst()} function closeNote(){document.getElementById('modal').classList.remove('open')} function celebrate(){burst();setTimeout(openNote,450)}
   </script>
 </body></html>
