@@ -182,9 +182,12 @@
       else { music.pause(); musicToggle.textContent='♫ Putar lagu'; musicToggle.classList.remove('playing'); }
     }
     function openBirthday(){
+      console.log('Button clicked!');
       startMusic();
-      document.getElementById('gate').classList.add('hidden');
-      document.getElementById('birthdayPage').classList.add('show');
+      const gate = document.getElementById('gate');
+      const birthdayPage = document.getElementById('birthdayPage');
+      if (gate) gate.style.display = 'none';
+      if (birthdayPage) birthdayPage.classList.add('show');
       document.body.classList.remove('locked');
       musicToggle.classList.add('visible');
       burst();
