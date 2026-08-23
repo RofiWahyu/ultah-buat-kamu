@@ -112,7 +112,7 @@
       <div class="icons"><span>💗</span><span>🍦</span><span>🌷</span></div>
       <h1>Surprise buat kamu!</h1>
       <p>Hari ini makan yang enak, ketawa yang banyak, dan jangan lupa seneng-seneng. Semoga yang kamu tunggu-tunggu segera datang.</p>
-      <button class="primary" type="button" onclick="openBirthday()">Aamiin, makasih ♡</button>
+      <button class="primary" type="button" onclick="window.openBirthday()">Aamiin, makasih ♡</button>
       <p class="tiny">pencet pelan-pelan ya</p>
     </div>
   </section>
@@ -181,7 +181,7 @@
       if(music.paused) startMusic();
       else { music.pause(); musicToggle.textContent='♫ Putar lagu'; musicToggle.classList.remove('playing'); }
     }
-    function openBirthday(){
+    window.openBirthday = function() {
       console.log('Button clicked!');
       startMusic();
       const gate = document.getElementById('gate');
