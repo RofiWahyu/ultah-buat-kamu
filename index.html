@@ -77,11 +77,13 @@
     .icon{ font-size:48px; position:absolute; right:19px; top:18px; }
     .card h3{ font:600 27px 'Playfair Display',serif; margin:80px 0 10px; }
     .card p{ font-size:14px; line-height:1.65; margin:0; color:#765465; }
+    .tiny-pop { font:11px 'DM Mono',monospace; color:#a16d80; margin:10px 0 0; }
     footer { padding:0 20px 34px; text-align:center; color:#a17e8b; font:11px 'DM Mono',monospace; letter-spacing:.08em; }
     @keyframes beat{50%{transform:scale(1.18)}}
     @keyframes float{50%{transform:translateY(-12px) rotate(10deg)}}
     @keyframes bob{50%{transform:translateY(7px)}}
     @keyframes pop{from{opacity:0;transform:scale(.87)}to{opacity:1;transform:scale(1)}}
+    @keyframes miniFall{from{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:1}to{transform:translate(var(--end-x),110vh) rotate(540deg);opacity:0}}
     @media(max-width:760px){
       .hero-grid{grid-template-columns:1fr;padding-top:42px}
       .portrait-wrap{grid-row:1;width:min(90%,360px)}
@@ -189,9 +191,41 @@
     }
     function showMemory(){
       const text=document.getElementById('memoryText'), button=document.getElementById('memoryButton');
-      text.textContent='ih kok lupa ya 😭😊';
-      button.textContent='hehe, pencet lagi';
-      button.classList.add('pressed');
+      if(button.dataset.state==='1'){
+        openMiniSurprise();
+        button.textContent='udah ya 🙈';
+        button.dataset.state='2';
+      } else if(button.dataset.state==='2'){
+        return;
+      } else {
+        text.textContent='ih kok lupa ya 😭😊';
+        button.textContent='hehe, pencet lagi';
+        button.classList.add('pressed');
+        button.dataset.state='1';
+      }
+    }
+    function openMiniSurprise(){
+      burst();
+      const heart=[...Array.from({length:6},()=>'💗'),...Array.from({length:4},()=>'🌷'),...Array.from({length:4},()=>'🍦')];
+      const layer=document.createElement('div');
+      layer.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden';
+      heart.forEach((e,i)=>{
+        const s=document.createElement('div');
+        s.textContent=e;
+        const startX=Math.random()*innerWidth;
+        const endX=startX+(Math.random()-.5)*160;
+        const dur=2200+Math.random()*1500;
+        const delay=i*80;
+        s.style.cssText=`position:absolute;left:${startX}px;top:-40px;font-size:${28+Math.random()*16}px;animation:miniFall ${dur}ms ${delay}ms ease-in forwards;--end-x:${endX-startX}px`;
+        layer.appendChild(s);
+      });
+      const hint=document.createElement('div');
+      hint.className='tiny-pop';
+      hint.textContent='(ini bonus aja biar makin manis)';
+      hint.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;padding:8px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(74,36,52,.12);z-index:75';
+      document.body.appendChild(hint);
+      document.body.appendChild(layer);
+      setTimeout(()=>{layer.remove();hint.remove()},4200);
     }
   </script>
 </body>
