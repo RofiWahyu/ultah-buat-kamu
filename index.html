@@ -3,115 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Sayang! ✨</title>
+  <title>Ada sedikit buat kamu ♡</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
-    :root { --cream:#fff9f3; --ink:#3b2131; --rose:#d65778; --coral:#f47c79; --gold:#f4b85d; --pink:#fff0f3; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; color:var(--ink); background:var(--cream); font-family:'Plus Jakarta Sans',sans-serif; overflow-x:hidden; }
-    #confetti { position:fixed; inset:0; pointer-events:none; z-index:50; }
-    .orb { position:absolute; width:32rem; height:32rem; border-radius:50%; filter:blur(1px); opacity:.55; z-index:-1; }
-    .orb.one { background:#ffd6db; top:-14rem; left:-12rem; }
-    .orb.two { background:#ffedc2; right:-17rem; top:20rem; }
-    .orb.three { background:#e6d5ff; left:-18rem; bottom:-4rem; }
-    .hero { min-height:100vh; padding:26px clamp(20px,6vw,88px) 60px; position:relative; display:flex; flex-direction:column; }
-    nav { display:flex; justify-content:space-between; align-items:center; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
-    .tag { background:#fff; border:1px solid rgba(59,33,49,.12); padding:9px 12px; border-radius:100px; box-shadow:0 5px 20px rgba(74,36,52,.06); }
-    .heart { color:var(--rose); font-size:19px; animation:beat 1.4s infinite; }
-    .music-toggle { position:fixed; right:22px; bottom:22px; z-index:60; border:1px solid rgba(59,33,49,.12); background:#fff; color:var(--ink); padding:11px 15px; border-radius:999px; box-shadow:0 8px 24px rgba(74,36,52,.12); cursor:pointer; font:600 12px 'Plus Jakarta Sans',sans-serif; }
-    .music-toggle.playing { background:var(--rose); color:#fff; border-color:var(--rose); }
-    .hero-grid { flex:1; max-width:1150px; margin:0 auto; width:100%; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px,7vw,100px); align-items:center; padding:58px 0 32px; }
-    .eyebrow { font-family:'DM Mono',monospace; font-size:12px; color:var(--rose); letter-spacing:.13em; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
-    .eyebrow::before { content:''; width:24px; height:1px; background:currentColor; }
-    h1 { font-family:'Playfair Display',serif; font-size:clamp(56px,9vw,118px); letter-spacing:-.065em; line-height:.9; margin:16px 0 28px; font-weight:700; }
-    h1 em { color:var(--rose); font-weight:600; }
-    .lead { max-width:480px; line-height:1.85; color:#684656; font-size:16px; }
-    .actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:31px; }
-    button { border:0; cursor:pointer; font:600 13px 'Plus Jakarta Sans',sans-serif; transition:.25s transform,.25s box-shadow; }
-    button:hover { transform:translateY(-3px); }
-    .primary { color:white; background:var(--ink); padding:15px 21px; border-radius:10px; box-shadow:0 10px 24px rgba(59,33,49,.22); }
-    .secondary { background:transparent; color:var(--rose); padding:15px 4px; }
-    .portrait-wrap { position:relative; justify-self:center; width:min(100%,400px); }
-    .portrait { height:500px; position:relative; overflow:hidden; border-radius:180px 180px 22px 22px; background:linear-gradient(145deg,#ef8293,#f8bab4 45%,#ffd891); box-shadow:16px 20px 0 rgba(214,87,120,.12); }
-    .portrait::before { content:'♡'; position:absolute; font:700 260px/1 'Playfair Display',serif; color:rgba(255,255,255,.22); top:58px; left:50%; transform:translateX(-50%); }
-    .portrait::after { content:'you are deeply loved'; position:absolute; width:100%; text-align:center; bottom:47px; color:#fff; font:italic 31px 'Playfair Display',serif; letter-spacing:-.03em; }
-    .spark { position:absolute; color:white; font-size:30px; animation:float 3s ease-in-out infinite; }
-    .spark.s1 { top:58px; right:-9px; }.spark.s2 { left:-17px; top:180px; color:var(--gold); animation-delay:-1s; }.spark.s3 { right:-20px; bottom:78px; color:var(--rose); animation-delay:-2s; }
-    .stamp { position:absolute; bottom:24px; left:-45px; width:116px; height:116px; background:var(--gold); border-radius:50%; display:grid; place-items:center; text-align:center; transform:rotate(-13deg); box-shadow:0 10px 25px rgba(144,96,29,.22); font:700 13px/1.25 'DM Mono',monospace; }
-    .scroll { text-align:center; font:11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.13em; color:#9d7988; animation:bob 2.2s infinite; }
-    .letter { max-width:920px; margin:36px auto 0; padding:clamp(44px,7vw,80px); border-radius:24px; background:#fff; box-shadow:0 20px 70px rgba(102,48,71,.10); position:relative; }
-    .letter h2, .reasons h2 { font:600 clamp(36px,5vw,60px)/1 'Playfair Display',serif; margin:0 0 28px; letter-spacing:-.045em; }
-    .letter p { max-width:680px; font-size:17px; line-height:1.9; color:#684656; }
-    .signature { color:var(--rose)!important; font:italic 27px 'Playfair Display',serif; margin-top:28px; }
-    .reasons { padding:110px clamp(20px,6vw,88px); max-width:1200px; margin:auto; }
-    .section-title { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:38px; }.section-title p{max-width:300px;color:#8b6878;line-height:1.8;margin:0;}.memory-box{display:inline-block;background:#fff;border-radius:9px;padding:5px 9px;color:var(--rose);font-weight:700;box-shadow:0 5px 13px rgba(111,47,70,.18)}.memory-button{display:inline-block;margin:8px 0 0;background:var(--rose);color:#fff;padding:7px 12px;border-radius:8px;font-size:11px;box-shadow:0 6px 14px rgba(214,87,120,.25)}.memory-button.pressed{background:var(--ink);transform:translateY(-2px)}
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .card { min-height:235px; padding:25px; border-radius:18px; position:relative; overflow:hidden; border:1px solid rgba(59,33,49,.07); transition:.3s transform,.3s box-shadow; }.card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 18px 38px rgba(84,32,56,.12)}
-    .card:nth-child(1){background:#ffe8e9}.card:nth-child(2){background:#fff0ce}.card:nth-child(3){background:#eee4ff}.number{font:500 12px 'DM Mono',monospace;color:#a16d80}.icon{font-size:48px;position:absolute;right:19px;top:18px}.card h3{font:600 27px 'Playfair Display',serif;margin:80px 0 10px}.card p{font-size:14px;line-height:1.65;margin:0;color:#765465}
-    .wish { margin:0 clamp(20px,6vw,88px) 80px; padding:clamp(48px,7vw,94px) 20px; text-align:center; background:var(--ink); color:#fff; border-radius:24px; position:relative; overflow:hidden; }.wish::before{content:'✦  ✦  ✦  ✦  ✦';position:absolute;top:18px;left:0;width:100%;letter-spacing:26px;color:#f4b85d;opacity:.85}.wish h2{font:italic 600 clamp(39px,6vw,76px)/1.05 'Playfair Display',serif;letter-spacing:-.05em;margin:24px auto;max-width:760px}.wish p{color:#ead6de;max-width:470px;margin:0 auto 27px;line-height:1.75}.wish .primary{background:var(--gold);color:var(--ink)}
-    footer { padding:0 20px 34px; text-align:center; color:#a17e8b; font:11px 'DM Mono',monospace; letter-spacing:.08em; }
-    .modal { display:none; position:fixed; z-index:100; inset:0; background:rgba(47,21,35,.65); place-items:center; padding:20px; }.modal.open{display:grid}.note{background:#fffaf5;width:min(540px,100%);border-radius:22px;padding:38px 30px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.23);animation:pop .35s ease}.note .big{font-size:58px;letter-spacing:10px;animation:float 3s ease-in-out infinite}.note h3{font:600 38px 'Playfair Display',serif;margin:8px 0 14px}.note p{line-height:1.8;color:#704d5c}.close{margin-top:17px;background:var(--rose);color:#fff;border-radius:9px;padding:12px 18px}.surprise-icons{display:flex;justify-content:center;gap:24px;font-size:42px;margin:0 0 10px}.surprise-icons span{display:inline-block;animation:pop .5s both}.surprise-icons span:nth-child(2){animation-delay:.12s}.surprise-icons span:nth-child(3){animation-delay:.24s}.music-hint{font-size:12px!important;color:#a16d80!important;margin:12px auto 0!important}
-    @keyframes beat{50%{transform:scale(1.18)}} @keyframes float{50%{transform:translateY(-12px) rotate(10deg)}}@keyframes bob{50%{transform:translateY(7px)}}@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-    @media(max-width:760px){.hero-grid{grid-template-columns:1fr;padding-top:42px}.portrait-wrap{grid-row:1;width:min(90%,360px)}.portrait{height:390px}.stamp{left:-10px;bottom:-25px;width:90px;height:90px;font-size:10px}.cards{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:-10px;margin-bottom:25px}.letter{margin:10px 20px}.reasons{padding:75px 20px}.wish{margin:0 20px 54px}.portrait::after{font-size:25px}}
+    :root{--cream:#fff9f3;--ink:#3b2131;--rose:#d65778;--gold:#f4b85d}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--cream);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden}
+    .orb{position:fixed;width:34rem;height:34rem;border-radius:50%;filter:blur(1px);opacity:.6;z-index:-1}.one{background:#ffd6db;top:-17rem;left:-13rem}.two{background:#ffedc2;right:-18rem;bottom:-16rem}.three{background:#e6d5ff;right:8%;top:-18rem}
+    .card{width:min(570px,100%);padding:clamp(38px,7vw,64px) clamp(25px,6vw,58px);text-align:center;background:#fffaf5;border-radius:26px;box-shadow:0 25px 70px rgba(102,48,71,.15);animation:pop .55s ease both}
+    .eyebrow{font:12px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}.icons{display:flex;justify-content:center;gap:24px;font-size:46px;margin:17px 0 9px}.icons span{display:inline-block;animation:float 3s ease-in-out infinite}.icons span:nth-child(2){animation-delay:-1s}.icons span:nth-child(3){animation-delay:-2s}
+    h1{font:italic 700 clamp(43px,8vw,68px)/.98 'Playfair Display',serif;letter-spacing:-.055em;margin:16px 0 19px}.card p{color:#704d5c;line-height:1.85;margin:0 auto;max-width:425px}.primary{display:inline-block;margin-top:29px;border:0;border-radius:10px;padding:14px 20px;background:var(--rose);color:#fff;box-shadow:0 10px 24px rgba(214,87,120,.28);font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none;transition:.25s transform,.25s box-shadow}.primary:hover{transform:translateY(-3px);box-shadow:0 15px 28px rgba(214,87,120,.35)}.tiny{margin-top:21px!important;font:11px 'DM Mono',monospace;color:#a16d80!important}
+    @keyframes pop{from{opacity:0;transform:scale(.87)}to{opacity:1;transform:scale(1)}}@keyframes float{50%{transform:translateY(-10px) rotate(7deg)}}
   </style>
 </head>
 <body>
-  <audio id="romanticMusic" loop preload="auto">
-    <source src="https://freemusicarchive.org/track/hearts-aligned-romantic-beautiful-piano-music/stream/" type="audio/mpeg">
-  </audio>
-  <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">♫ Putar lagu</button>
-  <canvas id="confetti"></canvas><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
-  <main>
-    <section class="hero">
-      <nav><span class="tag">a little page for you</span><span class="heart">♥</span></nav>
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Hari spesialmu akhirnya tiba</div>
-          <h1>Happy<br><em>Birthday,</em><br>Sayang.</h1>
-          <p class="lead">Hari ini giliran kamu dirayain. Semoga yang bikin kamu senyum datangnya banyak-banyak, ya.</p>
-          <div class="actions"><button class="secondary" onclick="document.querySelector('.letter').scrollIntoView()">Baca suratnya ↓</button></div>
-        </div>
-        <div class="portrait-wrap"><span class="spark s1">✦</span><span class="spark s2">✽</span><span class="spark s3">✦</span><div class="portrait"></div><div class="stamp">HBD<br>MY<br>FAVORITE</div></div>
-      </div>
-      <div class="scroll">scroll pelan-pelan ↓</div>
-    </section>
-    <section class="letter">
-      <div class="eyebrow">Dear kamu,</div>
-      <h2>Terima kasih sudah hadir.</h2>
-      <p>Makasih ya, udah jadi kamu. Yang kadang receh, kadang bikin gemes, tapi selalu punya cara bikin hari terasa lebih enak dijalanin.</p>
-      <p>Di umur yang baru ini, semoga kamu lebih sering ketawa, nggak kebanyakan mikir, dan satu-satu hal yang kamu pengin bisa kejadian. Aku bangga sama kamu, serius.</p><p class="signature">Dari aku, yang sayang kamu ♡</p>
-    </section>
-    <section class="reasons"><div class="section-title"><h2>Tiga hal yang<br>aku suka dari kamu.</h2><p>Yang kepikiran sekarang tiga dulu. Sisanya, <span class="memory-box" id="memoryText">kalau inget 😭😊</span><br><button class="memory-button" id="memoryButton" onclick="showMemory()">pencet</button></p></div>
-      <div class="cards"><article class="card"><span class="number">01 / YOUR LIGHT</span><span class="icon">☀</span><h3>Caramu ketawa</h3><p>Entah kenapa kalau kamu ketawa, suasana ikut jadi ringan.</p></article><article class="card"><span class="number">02 / YOUR HEART</span><span class="icon">♡</span><h3>Perhatian kecilmu</h3><p>Kamu sering nggak sadar kalau hal kecil yang kamu lakuin itu berarti.</p></article><article class="card"><span class="number">03 / JUST YOU</span><span class="icon">✿</span><h3>Ya, kamu aja</h3><p>Nggak usah berubah jadi siapa-siapa. Kamu yang sekarang juga udah bikin aku seneng.</p></article></div>
-    </section>
-    <section class="wish"><h2>Semoga tahun ini banyak hal baik yang nyamperin kamu.</h2><p>Tiup lilinnya, terus jangan lupa bikin satu doa yang paling kamu pengin.</p><button class="primary" onclick="celebrate()">Tiup lilinnya 🎂</button></section>
-  </main><footer>DIBUAT DENGAN SAYANG • UNTUK HARI YANG SANGAT SPESIAL</footer>
-  <div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="note"><div class="surprise-icons"><span>💗</span><span>🍦</span><span>🌷</span></div><div class="big">🎂</div><h3>Surprise buat kamu!</h3><p>Hari ini makan yang enak, ketawa yang banyak, dan jangan lupa seneng-seneng. Semoga yang kamu tunggu-tunggu segera datang.</p><p class="music-hint">Klik tombol musik di pojok kalau lagunya belum mulai ya ♫</p><button class="close" onclick="closeNote()">Aamiin, makasih ♡</button></div></div>
-  <script>
-    const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let pieces=[];
-    function resize(){canvas.width=innerWidth;canvas.height=innerHeight} addEventListener('resize',resize);resize();
-    function burst(){const colors=['#d65778','#f4b85d','#fff','#b999e8','#f47c79'];for(let i=0;i<170;i++)pieces.push({x:innerWidth/2,y:innerHeight*.48,vx:(Math.random()-.5)*12,vy:-Math.random()*12-3,s:Math.random()*7+4,c:colors[i%colors.length],r:Math.random()*6});animate()}
-    let running=false;function animate(){if(running)return;running=true;const tick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.19;p.r+=.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.58);ctx.restore()});pieces=pieces.filter(p=>p.y<canvas.height+20);if(pieces.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,canvas.width,canvas.height)}};tick()}
-    const music = document.getElementById('romanticMusic');
-    const musicToggle = document.getElementById('musicToggle');
-    function startMusic(){
-      music.play().then(()=>{musicToggle.textContent='❚❚ Jeda lagu'; musicToggle.classList.add('playing')}).catch(()=>{musicToggle.textContent='♫ Putar lagu'})
-    }
-    function toggleMusic(){
-      if(music.paused) startMusic();
-      else { music.pause(); musicToggle.textContent='♫ Putar lagu'; musicToggle.classList.remove('playing') }
-    }
-    // Coba mulai otomatis saat halaman dibuka; browser bisa tetap meminta klik pengguna.
-    addEventListener('load', startMusic);
-    document.addEventListener('click', function firstClick(){ if(music.paused) startMusic(); document.removeEventListener('click', firstClick); }, {once:true});
-    function showMemory(){
-      const text=document.getElementById('memoryText'), button=document.getElementById('memoryButton');
-      text.textContent='ih kok lupa ya 😭😊';
-      button.textContent='hehe, pencet lagi';
-      button.classList.add('pressed');
-    }
-    function openNote(){document.getElementById('modal').classList.add('open');burst()} function closeNote(){document.getElementById('modal').classList.remove('open')} function celebrate(){burst();setTimeout(openNote,450)}
-  </script>
-</body></html>
+  <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+  <main class="card">
+    <div class="eyebrow">ada yang kecil buat kamu</div>
+    <div class="icons"><span>💗</span><span>🍦</span><span>🌷</span></div>
+    <h1>Surprise buat kamu!</h1>
+    <p>Hari ini makan yang enak, ketawa yang banyak, dan jangan lupa seneng-seneng. Semoga yang kamu tunggu-tunggu segera datang.</p>
+    <a class="primary" href="birthday.html">Aamiin, makasih ♡</a>
+    <p class="tiny">pencet pelan-pelan ya</p>
+  </main>
+</body>
+</html>
