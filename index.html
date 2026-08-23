@@ -22,8 +22,11 @@
     <div class="icons"><span>💗</span><span>🍦</span><span>🌷</span></div>
     <h1>Surprise buat kamu!</h1>
     <p>Hari ini makan yang enak, ketawa yang banyak, dan jangan lupa seneng-seneng. Semoga yang kamu tunggu-tunggu segera datang.</p>
-    <a class="primary" href="birthday.html">Aamiin, makasih ♡</a>
+    <a class="primary" href="birthday.html" onclick="beginBirthday()">Aamiin, makasih ♡</a>
     <p class="tiny">pencet pelan-pelan ya</p>
   </main>
+  <script>
+    function beginBirthday(){ sessionStorage.setItem('playBirthdayMusic','yes'); }
+  </script>
 </body>
 </html>
